@@ -175,7 +175,7 @@ class Component extends DCLogic {
   renderVals() {
     // Layout repeats: two half tiles, then one full-width tile (full tiles use a horizontal photo).
     const projects = STORIES.map((s, i) => {
-      const full = i % 3 === 2 || (i === STORIES.length - 1 && i % 3 === 0);
+      const full = i % 3 === 2 && !(STORIES.length % 3 === 1 && i === STORIES.length - 2);
       return { slug: s.slug, title: s.title, meta: s.meta, cover: full ? s.wide : s.cover, alt: s.title + ' — ' + s.meta.toLowerCase(), pos: full ? (s.widePos || '50% 40%') : (s.coverPos || '50% 40%'), cls: full ? 'full' : '' };
     });
     return { tone: this.props.tone ?? 'cor', menuOpen: this.state.menuOpen, openMenu: () => this.setState({ menuOpen: true }), closeMenu: () => this.setState({ menuOpen: false }), projects: projects, count: STORIES.length + ' histórias' };
